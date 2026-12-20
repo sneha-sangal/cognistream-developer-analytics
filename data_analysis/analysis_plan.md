@@ -1,43 +1,32 @@
-# Data Analysis Plan
+## GitHub Dataset Initial Assessment
 
-## 1. Objective
-The objective is to analyse developer activity patterns and identify indicators of uninterrupted work sessions, interruptions, and context switching.
+### 1. Dataset Overview
+The GitHub dataset contains developer activity events that can help us understand patterns of software development activity.
 
-## 2. Data Preprocessing
-Once the dataset is available, the following steps will be performed:
+### 2. Key Analysis Areas
+
+- **Event Type Analysis:** Identify the frequency of different GitHub events such as Push, Pull Request, Issue, and Commit-related activities.
+- **Developer Activity:** Analyse the distribution of activities across developers.
+- **Time-Based Analysis:** Examine timestamps to understand when development activities occur.
+- **Bot Activity:** Identify potential bot accounts and separate their activities from human developer activity.
+
+### 3. Data Quality Checks
+
+The following checks will be performed before analysis:
+
 - Check for missing values.
-- Remove duplicate records.
-- Convert timestamps into a consistent datetime format.
-- Standardise column names and event types.
-- Handle inconsistent or invalid records.
-- Combine data from GitHub, Slack, and Jira where possible.
+- Identify duplicate records.
+- Validate timestamp formats.
+- Examine unique developers and repositories.
+- Check for unusual or inconsistent event records.
 
-## 3. Exploratory Data Analysis (EDA)
-The analysis will include:
-- Distribution of developer activity across different days.
-- Activity patterns by hour and day.
-- Frequency of GitHub events and Jira updates.
-- Distribution of different event types.
-- Trends in developer activity over time.
+### 4. Project Relevance
 
-## 4. Flow-State and Interruption Analysis
-The project will explore:
-- Time gaps between consecutive activity events.
-- Periods of continuous activity.
-- Frequency of interruptions, where notification data is available.
-- Context switching between different platforms or tasks.
+The dataset can help analyse developer activity patterns and event frequencies. However, GitHub events alone cannot directly measure coding duration, interruptions, or actual cognitive load.
 
-These indicators will be treated as proxies and not as direct measurements of a developer's actual mental state.
+### 5. Current Limitations
 
-## 5. Expected Outcomes
-- Identification of developer activity patterns.
-- Insights into periods of continuous and interrupted activity.
-- Understanding of context-switching patterns.
-- Data-driven findings to support the project dashboard.
-
-## 6. Tools
-- Python
-- Polars
-- Pandas (if required)
-- Matplotlib
-- Seaborn
+- GitHub activity does not represent all developer work.
+- The available time range may limit long-term trend analysis.
+- Slack and Jira datasets are required for a more comprehensive analysis of interruptions and task-related activity.
+- Bot activity needs to be handled separately.
