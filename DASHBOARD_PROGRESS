@@ -1,0 +1,9 @@
+# CogniStream Developer Analytics — Power BI Dashboard Progress
+
+## Day 1 — Repository Setup & Dashboard Architecture Blueprint
+* **Project Scope:** Designing a 3-page interactive **Power BI** reporting suite to analyze developer productivity, cognitive flow states, and workflow interruptions across **GitHub**, **Jira**, **Slack**, and **VS Code**.
+* **Planned Dashboard Pages:**
+  1. **Page 1 — Developer Productivity & Flow Overview:** Tracks total active developers, coding session duration, commit velocity, and uninterrupted focus blocks.
+  2. **Page 2 — Workflow Interruptions & Context Switching:** Analyzes Slack message frequency, Jira ticket handoffs, and meeting/notification impact on deep-work states.
+  3. **Page 3 — Cross-Tool Activity & Sprint Bottlenecks:** Correlates VS Code editor activity with Jira sprint completion rates and GitHub PR review turnaround times.
+* **Data Dependency Status:** Awaiting cleaned and ID-mapped datasets from the data preparation pipeline (`Raw_Data` covering GitHub, Jira, Slack, and VS Code).
