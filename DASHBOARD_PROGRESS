@@ -7,3 +7,13 @@
   2. **Page 2 — Workflow Interruptions & Context Switching:** Analyzes Slack message frequency, Jira ticket handoffs, and meeting/notification impact on deep-work states.
   3. **Page 3 — Cross-Tool Activity & Sprint Bottlenecks:** Correlates VS Code editor activity with Jira sprint completion rates and GitHub PR review turnaround times.
 * **Data Dependency Status:** Awaiting cleaned and ID-mapped datasets from the data preparation pipeline (`Raw_Data` covering GitHub, Jira, Slack, and VS Code).
+
+
+---
+
+## Day 2 — Cleaned Dataset Ingestion & Schema Verification
+* **Data Sources Connected:** Imported the four core **CogniStream Developer Analytics** datasets covering **GitHub** (commits and pull-request review events), **Jira** (sprint issues, statuses, and ticket handoffs), **Slack** (channel messages and notification timestamps), and **VS Code** (active editor sessions and focus blocks) into **Power BI Desktop**.
+* **Developer ID Mapping & Model Schema:** Verified unified **Developer ID** keys across all four tables in Power BI Model view using one-to-many single-direction relationships linked to a central developer dimension and calendar date table to prevent double-counting and ambiguous filter paths.
+* **Data Type & Null Audit:** Standardized timestamp columns to uniform date-time formats, confirmed numeric duration and count fields, and verified blank-value handling prior to DAX KPI creation.
+
+---
