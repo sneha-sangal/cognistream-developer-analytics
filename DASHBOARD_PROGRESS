@@ -17,3 +17,10 @@
 * **Data Type & Null Audit:** Standardized timestamp columns to uniform date-time formats, confirmed numeric duration and count fields, and verified blank-value handling prior to DAX KPI creation.
 
 ---
+
+## Day 3 — KPI Formulas & DAX Measure Definitions
+* **Total Active Developers:** Counts distinct mapped developer profiles recording at least one coding, commit, issue, or messaging event within the selected date slicer (`DISTINCTCOUNT(Developer_Dim[Developer_ID])`).
+* **Average Deep-Work Flow Hours:** Measures mean uninterrupted coding duration per developer session from VS Code telemetry after filtering out short fragmented bursts (`AVERAGE(VSCode_Activity[Focus_Duration_Hours])`).
+* **Context-Switch Interruptions:** Tracks total Slack message spikes and mid-session tool switches occurring inside active coding windows to quantify focus fragmentation across engineering teams.
+* **Commit Velocity & PR Turnaround Time:** Calculates total GitHub commits per sprint alongside average elapsed hours from pull-request creation to merge approval (`AVERAGE(GitHub_Activity[PR_Turnaround_Hours])`).
+*
