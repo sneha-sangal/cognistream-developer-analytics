@@ -24,9 +24,16 @@
 * **Commit Velocity & PR Turnaround Time:** Calculates total GitHub commits per sprint alongside average elapsed hours from pull-request creation to merge approval (`AVERAGE(GitHub_Activity[PR_Turnaround_Hours])`).
 
 ---
+
 ## Day 4 — Power BI Page 1: Developer Productivity & Flow Overview
 * **Executive KPI Summary Row:** Built four top-level KPI cards on Page 1 displaying Total Active Developers, Average Deep-Work Flow Hours, Total Commit Velocity, and Average Pull-Request Turnaround Time, dynamically controlled by date-range and team slicers.
 * **Coding Activity by Developer & Team:** Configured a horizontal clustered bar chart comparing uninterrupted VS Code focus hours and GitHub commit counts across active engineering contributors to spotlight top flow-state performers.
 * **Cross-Tool Activity Distribution:** Added a donut chart breaking down recorded engineering events across GitHub, Jira, Slack, and VS Code so reviewers can compare coding time against coordination overhead at a glance.
 
+---
+
+## Day 5 — Page 1 Schema Alignment & Data Audit
+* **Verified Cross-Table Keys:** Aligned Developer_ID and Project_ID across VSCode_Activity_Cleaned.csv, Jira_Issues_Cleaned.csv, GitHub_Events_Cleaned.csv, and Slack_Messages_Cleaned.csv covering COGNISTREAM-API, COGNISTREAM-PIPELINE, and COGNISTREAM-DASHBOARD.
+* **Page 1 Telemetry Mapping:** Configured KPI cards and breakdowns using Duration_Seconds, Event_Type, Programming_Language, and Is_Context_Switch filtered to True for context-switch tracking.
+* **Synthetic Data Governance:** Retained Data_Source and Data_Type audit attributes to document synthetic January 2025 activity records accurately across dashboard tooltips and executive reporting.
 
