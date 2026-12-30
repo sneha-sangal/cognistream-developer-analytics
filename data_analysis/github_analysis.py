@@ -86,11 +86,42 @@ def run_analysis(data: pd.DataFrame, output_dir: Path) -> None:
     daily_activity.index.name = "Date"
     save_table(daily_activity, output_dir, "daily_activity.csv")
 
+    # 5. Time-based activity patterns
+    # Hourly distribution helps identify when events are concentrated.
+    hourly_activity = (
+        valid_timestamp_data.groupby(valid_timestamp_data["Timestamp"].dt.hour)
+        .size()
+        .rename("Total_Events")
+        .to_frame()
+    )
+    hourly_activity.index.name = "Hour"
+    save_table(hourly_activity, output_dir, "hourly_activity.csv")
+
+    # Weekday distribution is ordered Monday to Sunday for consistent charts.
+    weekday_order = [
+        "Monday", "Tuesday", "Wednesday", "Thursday",
+        "Friday", "Saturday", "Sunday"
+    ]
+    weekday_values = valid_timestamp_data["Timestamp"].dt.day_name()
+    weekday_activity = weekday_values.value_counts().reindex(
+        weekday_order, fill_value=0
+    ).rename("Total_Events").to_frame()
+    weekday_activity.index.name = "Weekday"
+    save_table(weekday_activity, output_dir, "weekday_activity.csv")
+
     # 5. Repository x event type cross-tabulation
     repository_event = pd.crosstab(data["Repository"], data["Event_Type"])
     save_table(repository_event, output_dir, "repository_event_crosstab.csv")
 
-    # 6. Project-wise activity
+    # 6. Developer x event type matrix for contribution-pattern comparisons
+    developer_event = pd.crosstab(data["Developer_ID"], data["Event_Type"])
+    save_table(developer_event, output_dir, "developer_event_crosstab.csv")
+
+    # 7. Project x event type matrix for project-level activity mix
+    project_event = pd.crosstab(data["Project_ID"], data["Event_Type"])
+    save_table(project_event, output_dir, "project_event_crosstab.csv")
+
+    # 8. Project-wise activity
     project_activity = (
         data.groupby("Project_ID")
         .agg(
@@ -102,12 +133,12 @@ def run_analysis(data: pd.DataFrame, output_dir: Path) -> None:
     )
     save_table(project_activity, output_dir, "project_activity.csv")
 
-    # 7. Descriptive statistics for developer event counts
+    # 9. Descriptive statistics for developer event counts
     developer_counts = data.groupby("Developer_ID")["Event_ID"].count()
     developer_stats = developer_counts.describe().to_frame("Developer_Event_Count")
     developer_stats.to_csv(output_dir / "developer_activity_statistics.csv")
 
-    # 8. Data quality checks
+    # 10. Data quality checks
     quality = pd.DataFrame(
         {
             "Metric": [
@@ -138,7 +169,7 @@ def run_analysis(data: pd.DataFrame, output_dir: Path) -> None:
     )
     quality.to_csv(output_dir / "data_quality_checks.csv", index=False)
 
-    # 9. Dataset coverage and metadata
+    # 11. Dataset coverage and metadata
     valid_timestamps = data["Timestamp"].dropna()
     metadata = pd.DataFrame(
         {
