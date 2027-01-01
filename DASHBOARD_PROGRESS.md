@@ -50,4 +50,4 @@
 * **Top-Line KPIs:** Verified `30` active developers, `44.30` seconds average session duration, `5.807K` distinct GitHub events, and `32.887K` context switches across January 2025 telemetry.
 * **Four Distinct Visuals:** Completed Coding Effort by Language (Treemap across Python, TypeScript, JSON, CSS, YAML, and SQL), Daily Coding Flow by Project (Area chart across API, Dashboard, and Pipeline), GitHub Event Momentum by Day (Ribbon chart), and VS Code Workflow Actions (Funnel chart).
 
-![Developer Flow Telemetry Dashboard](Screenshot%201.png)
+![Developer Flow Telemetry Dashboard](Screenshot1%201.png)
